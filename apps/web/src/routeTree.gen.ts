@@ -8,44 +8,129 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { Route as rootRouteImport } from "./routes/__root"
-import { Route as IndexRouteImport } from "./routes/index"
+import { Route as rootRouteImport } from './routes/__root'
+import { Route as IndexRouteImport } from './routes/index'
+import { Route as BootRouteImport } from './routes/boot'
+import { Route as DesktopRouteImport } from './routes/desktop'
+import { Route as LockRouteImport } from './routes/lock'
+import { Route as SetupRouteImport } from './routes/setup'
+import { Route as WakingRouteImport } from './routes/waking'
 
 const IndexRoute = IndexRouteImport.update({
-  id: "/",
-  path: "/",
+  id: '/',
+  path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BootRoute = BootRouteImport.update({
+  id: '/boot',
+  path: '/boot',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DesktopRoute = DesktopRouteImport.update({
+  id: '/desktop',
+  path: '/desktop',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LockRoute = LockRouteImport.update({
+  id: '/lock',
+  path: '/lock',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SetupRoute = SetupRouteImport.update({
+  id: '/setup',
+  path: '/setup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WakingRoute = WakingRouteImport.update({
+  id: '/waking',
+  path: '/waking',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
-  "/": typeof IndexRoute
+  '/': typeof IndexRoute
+  '/boot': typeof BootRoute
+  '/desktop': typeof DesktopRoute
+  '/lock': typeof LockRoute
+  '/setup': typeof SetupRoute
+  '/waking': typeof WakingRoute
 }
 export interface FileRoutesByTo {
-  "/": typeof IndexRoute
+  '/': typeof IndexRoute
+  '/boot': typeof BootRoute
+  '/desktop': typeof DesktopRoute
+  '/lock': typeof LockRoute
+  '/setup': typeof SetupRoute
+  '/waking': typeof WakingRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  "/": typeof IndexRoute
+  '/': typeof IndexRoute
+  '/boot': typeof BootRoute
+  '/desktop': typeof DesktopRoute
+  '/lock': typeof LockRoute
+  '/setup': typeof SetupRoute
+  '/waking': typeof WakingRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: "/"
+  fullPaths: '/' | '/boot' | '/desktop' | '/lock' | '/setup' | '/waking'
   fileRoutesByTo: FileRoutesByTo
-  to: "/"
-  id: "__root__" | "/"
+  to: '/' | '/boot' | '/desktop' | '/lock' | '/setup' | '/waking'
+  id: '__root__' | '/' | '/boot' | '/desktop' | '/lock' | '/setup' | '/waking'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BootRoute: typeof BootRoute
+  DesktopRoute: typeof DesktopRoute
+  LockRoute: typeof LockRoute
+  SetupRoute: typeof SetupRoute
+  WakingRoute: typeof WakingRoute
 }
 
-declare module "@tanstack/react-router" {
+declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    "/": {
-      id: "/"
-      path: "/"
-      fullPath: "/"
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/boot': {
+      id: '/boot'
+      path: '/boot'
+      fullPath: '/boot'
+      preLoaderRoute: typeof BootRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/desktop': {
+      id: '/desktop'
+      path: '/desktop'
+      fullPath: '/desktop'
+      preLoaderRoute: typeof DesktopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lock': {
+      id: '/lock'
+      path: '/lock'
+      fullPath: '/lock'
+      preLoaderRoute: typeof LockRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/setup': {
+      id: '/setup'
+      path: '/setup'
+      fullPath: '/setup'
+      preLoaderRoute: typeof SetupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/waking': {
+      id: '/waking'
+      path: '/waking'
+      fullPath: '/waking'
+      preLoaderRoute: typeof WakingRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -53,14 +138,19 @@ declare module "@tanstack/react-router" {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BootRoute: BootRoute,
+  DesktopRoute: DesktopRoute,
+  LockRoute: LockRoute,
+  SetupRoute: SetupRoute,
+  WakingRoute: WakingRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
 
-import type { getRouter } from "./router.tsx"
-import type { createStart } from "@tanstack/react-start"
-declare module "@tanstack/react-start" {
+import type { getRouter } from './router.tsx'
+import type { createStart } from '@tanstack/react-start'
+declare module '@tanstack/react-start' {
   interface Register {
     ssr: true
     router: Awaited<ReturnType<typeof getRouter>>
