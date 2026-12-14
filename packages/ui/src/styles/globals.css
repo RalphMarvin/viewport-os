@@ -5,7 +5,8 @@
 @import "@fontsource-variable/geist-mono";
 
 @custom-variant dark (&:is(.dark *));
-@source "../../../apps/**/*.{ts,tsx}";
+@source "../../../../apps/**/*.{ts,tsx}";
+@source "../../../../programs/**/*.{ts,tsx}";
 @source "../../../components/**/*.{ts,tsx}";
 @source "../**/*.{ts,tsx}";
 
@@ -42,6 +43,15 @@
     --sidebar-accent-foreground: oklch(0.205 0 0);
     --sidebar-border: oklch(0.922 0 0);
     --sidebar-ring: oklch(0.708 0 0);
+    --boot-bg: oklch(0 0 0);
+    --boot-1: oklch(0.72 0.19 20);
+    --boot-2: oklch(0.8 0.17 75);
+    --boot-3: oklch(0.76 0.15 145);
+    --boot-4: oklch(0.72 0.16 225);
+    --boot-5: oklch(0.7 0.18 305);
+    --wallpaper-1: oklch(0.38 0.11 270);
+    --wallpaper-2: oklch(0.64 0.18 205);
+    --wallpaper-3: oklch(0.76 0.16 35);
 }
 
 .dark {
@@ -117,6 +127,15 @@
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-ring: var(--sidebar-ring);
+    --color-boot-bg: var(--boot-bg);
+    --color-boot-1: var(--boot-1);
+    --color-boot-2: var(--boot-2);
+    --color-boot-3: var(--boot-3);
+    --color-boot-4: var(--boot-4);
+    --color-boot-5: var(--boot-5);
+    --color-wallpaper-1: var(--wallpaper-1);
+    --color-wallpaper-2: var(--wallpaper-2);
+    --color-wallpaper-3: var(--wallpaper-3);
     --font-sans: 'IBM Plex Sans Variable', sans-serif;
     --font-heading: 'Geist Mono Variable', monospace;
 }
@@ -127,8 +146,76 @@
     }
   body {
     @apply bg-background text-foreground;
+    min-width: 20rem;
+    min-height: 100svh;
     }
   button:not(:disabled), [role="button"]:not(:disabled) {
     cursor: pointer;
     }
+}
+
+.waking-viewfinder {
+  animation: viewfinder-close 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes viewfinder-close {
+  from {
+    opacity: 0.3;
+    transform: scale(1.45);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.window-enter {
+  animation: window-open 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.window-close {
+  pointer-events: none;
+  animation: window-close 180ms ease-in both;
+}
+
+.window-minimize {
+  pointer-events: none;
+  animation: window-minimize 180ms ease-in both;
+  transform-origin: center bottom;
+}
+
+@keyframes window-open {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes window-close {
+  to {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes window-minimize {
+  to {
+    opacity: 0;
+    transform: translateY(24px) scale(0.86);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -1,0 +1,26 @@
+{
+  "name": "@workspace/calculator",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "lint": "eslint",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@workspace/app-sdk": "workspace:*",
+    "@workspace/ui": "workspace:*",
+    "react": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tanstack/eslint-config": "latest",
+    "@types/react": "^19",
+    "eslint": "^10",
+    "typescript": "^6.0.2",
+    "vitest": "^4.0.18"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

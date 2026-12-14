@@ -7,20 +7,23 @@
     "dev": "turbo dev",
     "lint": "turbo lint",
     "format": "turbo format",
+    "test": "turbo test",
     "typecheck": "turbo typecheck"
   },
   "devDependencies": {
     "prettier": "^3.10.1",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "turbo": "^2.11.13",
-    "typescript": "^6.0.2"
+    "typescript": "^6.0.2",
+    "vitest": "^4.0.18"
   },
-  "packageManager": "deno@deno 2.5.6 (stable, release, aarch64-apple-darwin)\nv8 14.0.365.5-rusty\ntypescript 5.9.2",
+  "packageManager": "pnpm@12.28.0",
   "engines": {
     "node": ">=22.12.0"
   },
   "workspaces": [
     "apps/*",
-    "packages/*"
+    "packages/*",
+    "programs/*"
   ]
 }
